@@ -221,7 +221,7 @@ Summary:        %{summary}
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l aionotion
+%pyproject_save_files --assert-license aionotion
 
 
 %check
@@ -252,10 +252,10 @@ Source:         %{pypi_source aionotion}
 
 BuildSystem:    pyproject
 # Replace ... with top-level Python module names as arguments, you can use globs
-BuildOption(install):  ...
+BuildOption(install): --assert-license ...
 # Keep only those extras which you actually want to package or use during tests
 # If you don't want to package any of them, erase the whole line
-BuildOption(generate_buildrequires): -x build,lint,test
+BuildOption(generate_buildrequires): --extras build,lint,test
 
 BuildArch:      noarch
 

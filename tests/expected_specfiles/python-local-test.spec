@@ -37,7 +37,7 @@ Summary:        %{summary}
 
 %generate_buildrequires
 # Keep only those extras which you actually want to package or use during tests
-%pyproject_buildrequires -x test
+%pyproject_buildrequires --extras test
 
 
 %build
@@ -47,7 +47,7 @@ Summary:        %{summary}
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l local_test
+%pyproject_save_files --assert-license local_test
 
 
 %check

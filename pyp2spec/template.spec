@@ -19,15 +19,15 @@ Source:         {{source}}
 BuildSystem:    pyproject
 {% if top_level_modules -%}
 # Automatically extracted from wheel
-BuildOption(install): {% if mandate_license %} -l{% endif %} {{ top_level_modules }}
+BuildOption(install):{% if mandate_license %} --assert-license{% endif %} {{ top_level_modules }}
 {%- else -%}
 # Replace ... with top-level Python module names as arguments, you can use globs
-BuildOption(install): {% if mandate_license %} -l{% endif %} ...
+BuildOption(install):{% if mandate_license %} --assert-license{% endif %} ...
 {%- endif %}
 {% if extras -%}
 # Keep only those extras which you actually want to package or use during tests
 # If you don't want to package any of them, erase the whole line
-BuildOption(generate_buildrequires): -x {{extras}}
+BuildOption(generate_buildrequires): --extras {{extras}}
 {% endif -%}
 {% endif -%}
 
@@ -72,7 +72,7 @@ Provides:       deprecated()
 {% if extras -%}
 # Keep only those extras which you actually want to package or use during tests
 {% endif -%}
-%pyproject_buildrequires{% if extras %} -x {{extras}}{% endif %}
+%pyproject_buildrequires{% if extras %} --extras {{extras}}{% endif %}
 
 
 %build
@@ -82,21 +82,21 @@ Provides:       deprecated()
 %install
 %pyproject_install
 {% if automode -%}
-# For official Fedora packages, including files with '*' +auto is not allowed
+# For official Fedora packages, including files with '*' --auto is not allowed
 # Replace it with a list of relevant Python modules/globs and list extra files in %%files
-%pyproject_save_files '*' +auto
+%pyproject_save_files '*' --auto
 {%- elif top_level_modules -%}
 # Automatically extracted from wheel
-%pyproject_save_files{% if mandate_license %} -l{% endif %} {{ top_level_modules }}
+%pyproject_save_files{% if mandate_license %} --assert-license{% endif %} {{ top_level_modules }}
 {%- else -%}
 # Add top-level Python module names here as arguments, you can use globs
-%pyproject_save_files{% if mandate_license %} -l{% endif %} ...
+%pyproject_save_files{% if mandate_license %} --assert-license{% endif %} ...
 {%- endif %}
 
 
 %check
 {% if automode -%}
-%_pyproject_check_import_allow_no_modules -t
+%_pyproject_check_import_allow_no_modules --top-level-only
 {%- else -%}
 %pyproject_check_import
 {%- endif %}

@@ -40,7 +40,7 @@ Summary:        %{summary}
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l click
+%pyproject_save_files --assert-license click
 
 
 %check

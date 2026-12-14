@@ -33,7 +33,7 @@ This is package 'pello' generated automatically by pyp2spec.}
 
 %generate_buildrequires
 # Keep only those extras which you actually want to package or use during tests
-%pyproject_buildrequires -x color
+%pyproject_buildrequires --extras color
 
 
 %build
@@ -43,7 +43,7 @@ This is package 'pello' generated automatically by pyp2spec.}
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l pello
+%pyproject_save_files --assert-license pello
 
 
 %check

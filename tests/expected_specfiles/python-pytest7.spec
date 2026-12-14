@@ -38,7 +38,7 @@ Provides:       deprecated()
 
 %generate_buildrequires
 # Keep only those extras which you actually want to package or use during tests
-%pyproject_buildrequires -x testing
+%pyproject_buildrequires --extras testing
 
 
 %build
@@ -48,7 +48,7 @@ Provides:       deprecated()
 %install
 %pyproject_install
 # Automatically extracted from wheel
-%pyproject_save_files -l _pytest py pytest
+%pyproject_save_files --assert-license _pytest py pytest
 
 
 %check

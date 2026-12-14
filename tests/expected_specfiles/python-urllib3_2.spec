@@ -38,7 +38,7 @@ Provides:       deprecated()
 
 %generate_buildrequires
 # Keep only those extras which you actually want to package or use during tests
-%pyproject_buildrequires -x brotli,h2,socks,zstd
+%pyproject_buildrequires --extras brotli,h2,socks,zstd
 
 
 %build
@@ -48,7 +48,7 @@ Provides:       deprecated()
 %install
 %pyproject_install
 # Add top-level Python module names here as arguments, you can use globs
-%pyproject_save_files -l ...
+%pyproject_save_files --assert-license ...
 
 
 %check

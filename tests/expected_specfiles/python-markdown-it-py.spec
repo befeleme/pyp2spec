@@ -39,13 +39,13 @@ Summary:        %{summary}
 
 %install
 %pyproject_install
-# For official Fedora packages, including files with '*' +auto is not allowed
+# For official Fedora packages, including files with '*' --auto is not allowed
 # Replace it with a list of relevant Python modules/globs and list extra files in %%files
-%pyproject_save_files '*' +auto
+%pyproject_save_files '*' --auto
 
 
 %check
-%_pyproject_check_import_allow_no_modules -t
+%_pyproject_check_import_allow_no_modules --top-level-only
 
 
 %files -n python3-markdown-it-py -f %{pyproject_files}

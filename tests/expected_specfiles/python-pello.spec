@@ -12,10 +12,10 @@ Source:         %{pypi_source Pello}
 
 BuildSystem:    pyproject
 # Automatically extracted from wheel
-BuildOption(install):  -l pello
+BuildOption(install): --assert-license pello
 # Keep only those extras which you actually want to package or use during tests
 # If you don't want to package any of them, erase the whole line
-BuildOption(generate_buildrequires): -x color
+BuildOption(generate_buildrequires): --extras color
 
 BuildArch:      noarch
 
