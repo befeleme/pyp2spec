@@ -99,7 +99,15 @@ Provides:       deprecated()
 %_pyproject_check_import_allow_no_modules --top-level-only
 {%- else -%}
 %pyproject_check_import
+# Keep it here if project defines the license as SPDX expression in project.license key of pyproject.toml
+%pyproject_verify_license
 {%- endif %}
+
+
+{% else -%}
+%check -a
+# Keep it here if project defines the license as SPDX expression in project.license key of pyproject.toml
+%pyproject_verify_license
 
 
 {% endif -%}

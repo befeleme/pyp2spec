@@ -48,6 +48,8 @@ This is package 'pello' generated automatically by pyp2spec.}
 
 %check
 %pyproject_check_import
+# Keep it here if project defines the license as SPDX expression in project.license key of pyproject.toml
+%pyproject_verify_license
 
 
 %files -n python%{python3_pkgversion}-pello -f %{pyproject_files}

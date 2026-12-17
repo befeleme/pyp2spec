@@ -36,6 +36,11 @@ Summary:        %{summary}
 %pyproject_extras_subpkg -n python3-pello color
 
 
+%check -a
+# Keep it here if project defines the license as SPDX expression in project.license key of pyproject.toml
+%pyproject_verify_license
+
+
 %files -n python3-pello -f %{pyproject_files}
 %{_bindir}/pello_greeting
 

@@ -226,6 +226,8 @@ Summary:        %{summary}
 
 %check
 %pyproject_check_import
+# Keep it here if project defines the license as SPDX expression in project.license key of pyproject.toml
+%pyproject_verify_license
 
 
 %files -n python3-aionotion -f %{pyproject_files}
@@ -274,6 +276,11 @@ Summary:        %{summary}
 # For official Fedora packages, review which extras should be actually packaged
 # See: https://docs.fedoraproject.org/en-US/packaging-guidelines/Python/#Extras
 %pyproject_extras_subpkg -n python3-aionotion build,lint,test
+
+
+%check -a
+# Keep it here if project defines the license as SPDX expression in project.license key of pyproject.toml
+%pyproject_verify_license
 
 
 %files -n python3-aionotion -f %{pyproject_files}
