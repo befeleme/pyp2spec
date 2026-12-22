@@ -1,5 +1,12 @@
 # Changelog
 
+# [0.17.0] - 2026-12-22
+### Added
+- %pyproject_verify_macro in %check to keep or remove per maintainer's decision
+
+### Changed
+- Generate the specfiles with long options of macros by default
+
 # [0.16.0] - 2026-09-07
 ### Added
 - Sanitization for the top_level.txt and entry_points.txt inputs
