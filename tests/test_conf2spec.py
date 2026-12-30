@@ -171,3 +171,25 @@ def test_source_local(archive_name, expected):
 )
 def test_python_version_or_macro(version, expected):
     assert conf2spec.python_version_or_macro(version) == expected
+
+
+@pytest.mark.parametrize(
+    ("automode", "expected"), [
+        (True, False),
+        (False, True),
+    ]
+)
+def test_extras_are_left_out_in_automode(automode, expected):
+    fake_config_data = {
+        "name": "foo",
+        "python_name": "python-foo",
+        "version": "1.2",
+        "archive_name": "foo-1.2.tar.gz",
+        "source": "PyPI",
+        "extras": ["docs", "testing"],
+        "automode": automode,
+    }
+    fake_config = conf2spec.ConfigFile(fake_config_data)
+    rendered = conf2spec.fill_in_template(fake_config, declarative_buildsystem=False)
+    assert ("%pyproject_buildrequires --extras docs,testing" in rendered) is expected
+    assert ("%pyproject_extras_subpkg -n python3-foo docs,testing" in rendered) is expected

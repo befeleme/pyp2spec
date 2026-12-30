@@ -188,15 +188,17 @@ def fill_in_template(config: ConfigFile, declarative_buildsystem: bool) -> str:
 
     scripts = config.get_list("scripts")
 
+    automode = config.get_bool("automode")
+
     result = spec_template.render(
         additional_build_requires=list_additional_build_requires(config),
         archful=config.get_bool("archful"),
         archive_name=archive_basename(config, version),
-        automode=config.get_bool("automode"),
+        automode=automode,
         compat=config.get_string("compat"),
         compat_name=create_compat_name(config.get_string("name"), config.get_string("compat")),
         declarative_buildsystem=declarative_buildsystem,
-        extras=",".join(config.get_list("extras")),
+        extras=",".join(config.get_list("extras")) if not automode else "",
         top_level_modules=top_level_modules_str,
         license=license,
         license_notice=license_notice,
