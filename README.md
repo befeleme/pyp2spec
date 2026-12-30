@@ -58,6 +58,7 @@ The defaults:
   the incorrectness but creates a spec file anyways
 - the license string, if not a valid SPDX expression already, is a combination
   of all detected identifiers joined with the "AND" operator
+- extras (optional dependencies) are ignored
 
 The generated spec files don't fulfill all the necessities of the official
 Fedora packages and hence cannot be submitted for review.
